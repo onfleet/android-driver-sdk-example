@@ -1,6 +1,31 @@
 # Change Log
 Breaking changes and additions to Onfleet SDK will be documented in this file.
 
+## [0.14.3]
+
+Breaking changes to API
+
+### Added Features
+
+- Bulk pickup: the organization's reason list for marking a whole pickup task "Not ready for pickup" from one package
+
+### Added
+
+- `Organization.bptPackageCompletionReasons` (`List<PackageCompletionReason>?`): the organization's bulk pickup package completion reasons
+
+### Changed
+
+- `Organization` takes `bptPackageCompletionReasons` as its 11th constructor parameter, so code that constructs `Organization` directly must pass it (`null` when not used)
+
+### Fixed
+
+- A completion carries the task's location trail, every fix recorded while the task was active, when the organization enables it
+- The offline location buffer keeps the newest 8,192 fixes (was 4,096), so a long offline drive no longer loses fixes from the middle of the route
+- Queued, online and undo-enabled completions wait for pending batch locations, so they count in the server's distance calculation
+- A model refresh that was in flight at a task start or completion no longer undoes it
+- Completion responses without metrics are accepted, so a completion with every package not ready succeeds
+- The FCM push token is no longer written to log lines
+
 ## [0.14.2]
 
 Breaking changes to API
