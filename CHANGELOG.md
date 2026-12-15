@@ -1,6 +1,20 @@
 # Change Log
 Breaking changes and additions to Onfleet SDK will be documented in this file.
 
+## [0.14.4]
+
+Breaking changes to API
+
+### Changed
+
+- `ResetPasswordResponse.INVALID_CREDENTIALS` is removed. Every reset password server error now maps to `INTERNAL_ERROR`, so code that matches on `INVALID_CREDENTIALS` must drop that branch
+
+### Fixed
+
+- A location fix without a measured speed is sent with speed -1 instead of 0 on every path (WebSocket, HTTP, batch upload, the task start location and the completion trail), so the server reads it as unknown rather than stationary. A measured speed, including 0, is sent as is
+- When location tracking starts, the cached last-known fix is sent only when it is under 30 seconds old (was 2 minutes), so a stale fix no longer becomes the first trail point or the base of the first ETA
+- A vehicle change, task start, task completion or duty change no longer writes an outdated task list over a refresh, so a newly assigned task no longer disappears until the next refresh
+
 ## [0.14.3]
 
 Breaking changes to API
